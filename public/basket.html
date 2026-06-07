@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина</title>
+    <link href="https://fonts.googleapis.com/css2?family=Arsenal+SC:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+   
+    <style>
+        :root {
+            --bg-main: #fef6f7;
+            --nav-bg: #f7d5d8;
+            --card-bg: #f8dde1;
+            --card-bg-hover: #f5d0d5;
+            --btn-bg: #e8a8b4;
+            --btn-hover: #d496a4;
+            --btn-secondary: #d496a4;
+            --text-title: #c47e8a;
+            --text-dark: #8b5e6b;
+            --text-light: #b89a9a;
+            --text-white: #fff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.05);
+            --shadow-hover: 0 15px 40px rgba(0,0,0,0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arsenal SC';
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .content{
+          background-image: url(image/textur.png);
+        }
+
+   /* ================= NAV ================= */
+        .site-header {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      padding: 0;
+      width: 90%;
+      max-width: 1100px;
+    }
+
+    /* Контейнер меню - капсула */
+    .nav-container {
+      background: rgba(210, 170, 170, 0.55); /* полупрозрачный розовый */
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 20px; /* полностью закруглённые края */
+      padding: 16px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Ссылки меню */
+    .nav-link {
+      color: #fff8f5;
+      text-decoration: none;
+      font-weight: 400;
+      padding: 10px 20px;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      font-family: 'Arsenal SC';
+      font-size: 20px;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+    }
+
+    .nav-link.active {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    /* Логотип BASALT — выделен */
+    .nav-logo {
+      color: #fff;
+      text-decoration: none;
+      font-size: 22px;
+      text-transform: uppercase;
+      padding: 10px 24px;
+      font-family: 'Arsenal SC';
+      transition: all 0.3s ease;
+      margin: 0 10px;
+    }
+
+    .nav-logo:hover {
+      opacity: 0.8;
+    }
+
+        /* ================= CART SECTION ================= */
+        .cart-container {
+            position: relative;
+            z-index: 5;
+            padding: 40px 20px 60px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .cart-title {
+            font-family: 'Arsenal SC';
+            font-size: 2.8rem;
+            color: var(--text-title);
+            margin-bottom: 2rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .cart-card {
+            background: var(--card-bg);
+            border-radius: 30px;
+            padding: 50px 60px;
+            box-shadow: var(--shadow);
+            min-height: 400px;
+            transition: all 0.3s;
+        }
+
+        /* Пустая корзина */
+        .cart-empty {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .cart-empty-text {
+            font-family: 'Arsenal SC';
+            font-size: 1.8rem;
+            color: var(--text-title);
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+        }
+
+        /* Список товаров */
+        .cart-items {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 120px 1fr auto auto auto;
+            gap: 24px;
+            align-items: center;
+            background: var(--card-bg-hover);
+            padding: 20px 24px;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .cart-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .cart-item__image {
+            width: 120px;
+            height: 120px;
+            border-radius: 16px;
+            object-fit: cover;
+            background: #fff;
+        }
+
+        .cart-item__info {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .cart-item__name {
+            font-family: 'Arsenal SC';
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .cart-item__category {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Управление количеством */
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #fff;
+            border-radius: 50px;
+            padding: 6px 8px;
+        }
+
+        .quantity-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: var(--btn-bg);
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+
+        .quantity-btn:hover {
+            background: var(--btn-hover);
+            transform: scale(1.1);
+        }
+
+        .quantity-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .quantity-value {
+            font-family: 'Arsenal SC';
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            min-width: 24px;
+            text-align: center;
+        }
+
+        .cart-item__price {
+            font-family: 'Arsenal SC';
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-title);
+            white-space: nowrap;
+            min-width: 100px;
+            text-align: right;
+        }
+
+        .cart-item__price span {
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        .cart-item__remove {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: transparent;
+            color: var(--text-light);
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-item__remove:hover {
+            background: #f5c6cb;
+            color: #c0392b;
+            transform: rotate(90deg);
+        }
+
+        /* Итоговая секция */
+        .cart-summary {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(196, 126, 138, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .cart-total {
+            font-family: 'Arsenal SC';
+            font-size: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .cart-total strong {
+            font-size: 2rem;
+            color: var(--text-title);
+            margin-left: 10px;
+        }
+
+        .cart-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* Кнопки */
+        .btn {
+            padding: 16px 32px;
+            border-radius: 50px;
+            border: none;
+            font-family: 'Arsenal SC';
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--btn-bg);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .btn-primary:hover {
+            background: var(--btn-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-title);
+            border: 2px solid var(--text-title);
+        }
+
+        .btn-secondary:hover {
+            background: var(--text-title);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Уведомление */
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--text-dark);
+            color: #fff;
+            padding: 16px 28px;
+            border-radius: 50px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .notification.success {
+            background: #6b8e6b;
+        }
+
+        .notification.error {
+            background: #c0392b;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 768px) {
+            .nav-wrapper { padding: 15px 10px 0; }
+            nav { 
+                padding: 12px 20px; 
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            nav a { font-size: 0.9rem; }
+            .brand { order: -1; width: 100%; text-align: center; margin-bottom: 4px; }
+            
+            .cart-container { padding: 30px 15px 40px; }
+            .cart-title { font-size: 2rem; }
+            .cart-card { padding: 30px 20px; }
+            
+            .cart-item {
+                grid-template-columns: 80px 1fr;
+                grid-template-rows: auto auto;
+                gap: 12px;
+            }
+            
+            .cart-item__image {
+                width: 80px;
+                height: 80px;
+                grid-row: span 2;
+            }
+            
+            .quantity-control {
+                justify-self: start;
+            }
+            
+            .cart-item__price {
+                text-align: left;
+                grid-column: 2;
+            }
+            
+            .cart-item__remove {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+            }
+            
+            .cart-item {
+                position: relative;
+            }
+            
+            .cart-summary {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .cart-actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cart-title { font-size: 1.6rem; }
+            .cart-empty-text { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <div class="content">
+        <header class="site-header">
+        <nav class="nav-container">
+          <a href="masters.html" class="nav-link">Наши мастера</a>
+          <a href="main1.html#about" class="nav-link">О нас</a>
+          <a href="#" class="nav-logo">BASALT</a>
+          <a href="shop.html" class="nav-link">Магазин</a>
+          <a href="profil.html" class="nav-link">Корзина</a>
+        </nav>
+      </header>
+
+    <!-- Корзина -->
+    <div class="cart-container">
+        <h1 class="cart-title">Ваша корзина</h1>
+        
+        <div class="cart-card">
+            <!-- Содержимое корзины будет здесь -->
+            <div id="cartContent"></div>
+        </div>
+    </div>
+
+    <!-- Уведомление -->
+    <div id="notification" class="notification"></div>
+    </div>
+    
+    <script>
+    let currentUser = JSON.parse(localStorage.getItem('user'));
+    let cart = [];
+
+    // Загрузка корзины
+    async function loadCart() {
+        if (currentUser) {
+            try {
+                const response = await fetch(`/api/cart/${currentUser.id}`);
+                const data = await response.json();
+                if (data.success) {
+                    cart = data.cart.map(item => ({
+                        cart_id: item.cart_id,
+                        id: item.id,
+                        name: item.name,
+                        price: item.price,
+                        image: item.image,
+                        category: item.category_slug,
+                        quantity: item.quantity
+                    }));
+                    renderCart();
+                    return;
+                }
+            } catch (error) {
+                console.error('Ошибка загрузки корзины:', error);
+            }
+        }
+        // Fallback на localStorage
+        cart = JSON.parse(localStorage.getItem('basaltCart')) || [];
+        renderCart();
+    }
+
+    function renderCart() {
+        const content = document.getElementById('cartContent');
+        
+        if (cart.length === 0) {
+            content.innerHTML = `
+                <div class="cart-empty">
+                    <div class="cart-empty-text">Здесь пока пусто..</div>
+                    <a href="shop.html" class="btn btn-primary">За покупками</a>
+                </div>
+            `;
+            return;
+        }
+        
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        
+        const itemsHTML = cart.map(item => `
+            <div class="cart-item" data-id="${item.cart_id || item.id}">
+                <img src="${item.image}" alt="${item.name}" class="cart-item__image">
+                <div class="cart-item__info">
+                    <div class="cart-item__name">${item.name}</div>
+                    <div class="cart-item__category">${item.category}</div>
+                </div>
+                <div class="quantity-control">
+                    <button class="quantity-btn" onclick="changeQuantity('${item.cart_id || item.id}', ${item.id}, -1)" ${item.quantity <= 1 ? 'disabled' : ''}>−</button>
+                    <span class="quantity-value">${item.quantity}</span>
+                    <button class="quantity-btn" onclick="changeQuantity('${item.cart_id || item.id}', ${item.id}, 1)">+</button>
+                </div>
+                <div class="cart-item__price">${(item.price * item.quantity).toLocaleString('ru-RU')} <span>руб</span></div>
+                <button class="cart-item__remove" onclick="removeItem('${item.cart_id || item.id}', ${item.id})" title="Удалить">✕</button>
+            </div>
+        `).join('');
+        
+        content.innerHTML = `
+            <div class="cart-items">${itemsHTML}</div>
+            <div class="cart-summary">
+                <div class="cart-total">
+                    Итого (${totalItems} ${getPlural(totalItems, 'товар', 'товара', 'товаров')}):
+                    <strong>${total.toLocaleString('ru-RU')} руб</strong>
+                </div>
+                <div class="cart-actions">
+                    <button class="btn btn-primary" onclick="checkout()">Оформить заказ</button>
+                    <a href="shop.html" class="btn btn-secondary">За покупками</a>
+                </div>
+            </div>
+        `;
+    }
+
+    function getPlural(number, one, few, many) {
+        const lastTwo = number % 100;
+        const lastOne = number % 10;
+        if (lastTwo >= 11 && lastTwo <= 19) return many;
+        if (lastOne === 1) return one;
+        if (lastOne >= 2 && lastOne <= 4) return few;
+        return many;
+    }
+
+    // Изменение количества
+    async function changeQuantity(cartId, productId, delta) {
+        const item = cart.find(i => (i.cart_id || i.id) == cartId);
+        if (!item) return;
+        
+        item.quantity += delta;
+        if (item.quantity < 1) item.quantity = 1;
+        
+        if (currentUser && cartId) {
+            try {
+                await fetch(`/api/cart/${cartId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ quantity: item.quantity })
+                });
+            } catch (error) {
+                console.error('Ошибка обновления:', error);
+            }
+        } else {
+            localStorage.setItem('basaltCart', JSON.stringify(cart));
+        }
+        renderCart();
+    }
+
+    // Удаление товара
+    async function removeItem(cartId, productId) {
+        if (currentUser && cartId) {
+            try {
+                await fetch(`/api/cart/${cartId}`, { method: 'DELETE' });
+            } catch (error) {
+                console.error('Ошибка удаления:', error);
+            }
+        } else {
+            cart = cart.filter(i => i.id !== productId);
+            localStorage.setItem('basaltCart', JSON.stringify(cart));
+        }
+        renderCart();
+        showNotification('Товар удалён из корзины', 'success');
+    }
+
+    // Оформление заказа
+    async function checkout() {
+        if (cart.length === 0) {
+            showNotification('Корзина пуста', 'error');
+            return;
+        }
+        if (!currentUser) {
+            showNotification('Пожалуйста, войдите в систему', 'error');
+            setTimeout(() => window.location.href = 'login.html', 1500);
+            return;
+        }
+        
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        
+        const btn = document.querySelector('.btn-primary');
+        const originalText = btn.textContent;
+        btn.textContent = 'Оформление...';
+        btn.disabled = true;
+        
+        try {
+            const response = await fetch('/api/order', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    user_id: currentUser.id,
+                    items: cart.map(item => ({
+                        product_id: item.id,
+                        quantity: item.quantity,
+                        price: item.price
+                    })),
+                    total_amount: total
+                })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                showNotification(`Заказ #${data.order_id} успешно оформлен!`, 'success');
+                cart = [];
+                localStorage.removeItem('basaltCart');
+                setTimeout(() => window.location.href = 'profil.html', 2000);
+            } else {
+                throw new Error(data.error || 'Ошибка оформления');
+            }
+        } catch (error) {
+            console.error('Ошибка:', error);
+            showNotification('Ошибка оформления заказа', 'error');
+        } finally {
+            btn.textContent = originalText;
+            btn.disabled = false;
+        }
+    }
+
+    function showNotification(message, type = '') {
+        const notif = document.getElementById('notification');
+        notif.textContent = message;
+        notif.className = 'notification show ' + type;
+        setTimeout(() => notif.classList.remove('show'), 3000);
+    }
+
+    document.addEventListener('DOMContentLoaded', loadCart);
+</script>
+</body>
+</html>

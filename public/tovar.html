@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BASALT — Фигурка "Котик с божьей коровкой"</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #fef6f7;
+            --bg-decor: #fdf0f2;
+            --nav-bg: #f7d5d8;
+            --card-bg: #f9dde1;
+            --card-bg-left: #f9dde1;
+            --card-bg-right: #f9dde1;
+            --price-bg: #f9dde1;
+            --text-title: #c47e8a;
+            --text-title-darker: #b87080;
+            --text-body: #c98a96;
+            --text-light: #d4a0aa;
+            --text-white: #fff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .content{
+          background-image: url(image/textur.png);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-body);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            padding-bottom: 60px;
+        }
+
+    /* ================= NAVIGATION ================= */
+        .site-header {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            padding: 0;
+            width: 90%;
+            max-width: 1100px;
+    }
+
+    /* Контейнер меню - капсула */
+    .nav-container {
+      background: rgba(210, 170, 170, 0.55); /* полупрозрачный розовый */
+      backdrop-filter: blur(12px);
+      /* -webkit-backdrop-filter: blur(12px); */
+      border-radius: 20px; /* полностью закруглённые края */
+      padding: 16px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      /* border: 1px solid rgba(255, 255, 255, 0.15); */
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Ссылки меню */
+    .nav-link {
+      color: #fff8f5;
+      text-decoration: none;
+      font-weight: 400;
+      /* letter-spacing: 1.5px; */
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      font-family: 'Arsenal SC';
+      font-size: 17px;
+    }
+
+    .nav-cart{
+        text-decoration: none;
+        color: #fff8f5;
+        font-family: 'Arsenal SC';
+        font-size: 17px;
+        font-weight: 400;
+        text-transform: uppercase;
+        padding: 10px 20px;
+      border-radius: 30px;
+        
+    }
+    .nav-logo{
+        text-decoration: none;
+        color: #fff8f5;
+        font-family: 'Arsenal SC';
+        font-size: 25px;
+        font-weight: 400;
+        text-transform: uppercase;
+        padding: 10px 20px;
+      border-radius: 30px;
+    }
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+    }
+
+    .nav-cart:hover{
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+    }
+    .nav-link.active {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+        /* ================= PRODUCT SECTION ================= */
+        .product-container {
+            position: relative;
+            z-index: 5;
+            padding: 50px 40px 20px;
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        /* === ЛЕВАЯ КАРТОЧКА (изображение + цена) === */
+        .product-card-left {
+            margin-top: 20vh;
+            background: var(--card-bg-left);
+            border-radius: 30px;
+            padding: 30px 25px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-image-wrapper {
+            border-radius: 24px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .product-image-wrapper img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .product-image-wrapper:hover img {
+            transform: scale(1.05);
+        }
+
+        .price-bar {
+            background: var(--price-bg);
+            border-radius: 50px;
+            padding: 14px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            margin-top: auto;
+        }
+
+        .price-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-title-darker);
+            letter-spacing: 1px;
+        }
+
+        .price-value span {
+            font-size: 1.6rem;
+            font-weight: 500;
+        }
+
+        .cart-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            border: none;
+            background: var(--text-title);
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .cart-btn:hover {
+            background: var(--text-title-darker);
+            transform: scale(1.08);
+        }
+
+        .cart-btn:active {
+            transform: scale(0.95);
+        }
+
+        .cart-btn svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        /* === ПРАВАЯ КАРТОЧКА (описание) === */
+        .product-card-right {
+            margin-top: 20vh;
+            background: var(--card-bg-right);
+            border-radius: 30px;
+            padding: 50px 55px;
+            box-shadow: var(--shadow);
+            min-height: 500px;
+        }
+
+        .product-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.4rem;
+            color: var(--text-title);
+            font-weight: 600;
+            margin-bottom: 1.8rem;
+            line-height: 1.2;
+            letter-spacing: 0.5px;
+        }
+
+        .product-description {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--text-body);
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .product-description p {
+            margin-bottom: 1rem;
+        }
+
+        .product-specs-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            color: var(--text-title);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .product-specs {
+            list-style: none;
+        }
+
+        .product-specs li {
+            font-size: 1.02rem;
+            line-height: 1.7;
+            color: var(--text-body);
+            margin-bottom: 0.5rem;
+            padding-left: 0;
+            font-weight: 400;
+        }
+
+        .product-specs li::before {
+            content: '- ';
+            color: var(--text-light);
+            margin-right: 4px;
+        }
+
+        /* ================= NOTIFICATION ================= */
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--text-title-darker);
+            color: #fff;
+            padding: 16px 28px;
+            border-radius: 50px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .notification.success {
+            background: #6b8e6b;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 900px) {
+            .product-container {
+                grid-template-columns: 1fr;
+                padding: 30px 20px 20px;
+            }
+
+            .product-card-right {
+                padding: 40px 30px;
+            }
+
+            .product-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-wrapper { padding: 15px 10px 0; }
+            nav { 
+                padding: 12px 20px; 
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            nav a { font-size: 0.9rem; }
+            .brand { order: -1; width: 100%; text-align: center; margin-bottom: 4px; }
+            
+            .product-card-left { padding: 20px 18px; }
+            .product-image-wrapper { padding: 20px; border-radius: 20px; }
+            .price-bar { padding: 12px 20px; }
+            .price-value { font-size: 1.6rem; }
+            
+            .product-card-right { padding: 30px 22px; }
+            .product-title { font-size: 1.6rem; }
+            .product-description { font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <div class="content">
+         <header class="site-header">
+        <nav class="nav-container">
+          <a href="masters.html" class="nav-link">Наши мастера</a>
+          <a href="main1.html#about" class="nav-link">О нас</a>
+          <a href="#" class="nav-logo">BASALT</a>
+          <a href="shop.html" class="nav-link">Магазин</a>
+          <a href="profil.html" class="nav-link">Корзина</a>
+        </nav>
+      </header>
+
+    <!-- Карточка товара -->
+    <main class="product-container">
+        
+        <!-- ЛЕВАЯ КАРТОЧКА: изображение + цена -->
+        <aside class="product-card-left">
+            <div class="product-image-wrapper">
+                <!-- Изображение фигурки кота -->
+                <img src="image/Mask group.png" 
+                     alt="Фигурка котика с божьей коровкой"
+                     onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 350%22><rect fill=%22%23d4c8c0%22 width=%22300%22 height=%22350%22/><text x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 fill=%22%23fff%22 font-size=%2280%22>🐱</text></svg>'">
+            </div>
+
+            <div class="price-bar">
+                <div class="price-value">2000<span>₽</span></div>
+                <button class="cart-btn" onclick="addToCart()" aria-label="Добавить в корзину">
+                    <!-- Иконка корзины -->
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+                    </svg>
+                </button>
+            </div>
+        </aside>
+
+        <!-- ПРАВАЯ КАРТОЧКА: название, описание, характеристики -->
+        <section class="product-card-right">
+            <h1 class="product-title">Фигурка "Котик с божьей коровкой"</h1>
+
+            <div class="product-description">
+                <p>Милый керамический котик в стильной одежде станет прекрасным украшением вашего интерьера! Фигурка изображает озорного котёнка в белой футболке и тёмных шортиках, стоящего на зелёной подставке с цветочным декором.</p>
+            </div>
+
+            <h2 class="product-specs-title">Характеристики:</h2>
+            <ul class="product-specs">
+                <li>Материал: качественная керамика с глазурью</li>
+                <li>Размер: компактная фигурка (приблизительно 10-12 см)</li>
+                <li>Цвет: нежный серо-голубой оттенок</li>
+                <li>Ручная роспись</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- Уведомление -->
+    <div id="notification" class="notification"></div>
+    </div>
+    <script>
+        // Добавление в корзину
+        function addToCart() {
+            const product = {
+                id: 1,
+                name: 'Фигурка "Котик с божьей коровкой"',
+                price: 2000,
+                category: 'Фигурки',
+                image: 'img/cat-figurine.png',
+                quantity: 1
+            };
+
+            // Получаем корзину
+            let cart = JSON.parse(localStorage.getItem('basaltCart')) || [];
+            const existing = cart.find(item => item.id === product.id);
+            
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...product });
+            }
+            
+            localStorage.setItem('basaltCart', JSON.stringify(cart));
+            showNotification('Товар добавлен в корзину', 'success');
+        }
+
+        // Уведомление
+        function showNotification(message, type = '') {
+            const notif = document.getElementById('notification');
+            notif.textContent = message;
+            notif.className = 'notification show ' + type;
+            
+            setTimeout(() => {
+                notif.classList.remove('show');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basalt — Магазин керамики</title>
+<link href="https://fonts.googleapis.com/css2?family=Arsenal+SC:ital,wght@0,400;0,700;1,400;1,700&family=Jura:wght@300..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary-pink: #f4d7d7;
+    --secondary-pink: #f8e8e8;
+    --accent-pink: #e8c4c4;
+    --text-dark: #5a4a4a;
+    --text-light: #8b7373;
+    --white: #ffffff;
+    --shadow: rgba(90, 74, 74, 0.1);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Arsenal SC';
+    background: linear-gradient(135deg, #faf0f0 0%, #fff5f5 100%);
+    color: var(--text-dark);
+    min-height: 100vh;
+    padding-top: 120px;
+  }
+
+  /* ================= NAVIGATION ================= */
+        /* ================= NAV ================= */
+        .site-header {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      padding: 0;
+      width: 90%;
+      max-width: 1100px;
+    }
+
+    /* Контейнер меню - капсула */
+    .nav-container {
+      background: rgba(210, 170, 170, 0.55); /* полупрозрачный розовый */
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 20px; /* полностью закруглённые края */
+      padding: 16px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Ссылки меню */
+    .nav-link {
+      color: #fff8f5;
+      text-decoration: none;
+      font-weight: 400;
+      padding: 10px 20px;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      font-family: 'Arsenal SC';
+      font-size: 20px;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+    }
+
+    .nav-link.active {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    /* Логотип BASALT — выделен */
+    .nav-logo {
+      color: #fff;
+      text-decoration: none;
+      font-size: 22px;
+      text-transform: uppercase;
+      padding: 10px 24px;
+      font-family: 'Arsenal SC';
+      transition: all 0.3s ease;
+      margin: 0 10px;
+    }
+
+    .nav-logo:hover {
+      opacity: 0.8;
+    }
+
+  /* ===== CATEGORY TABS ===== */
+  .category-tabs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding: 20px 30px;
+    margin: 0 auto 40px;
+    max-width: 900px;
+    border-radius: 20px;
+    background: var(--primary-pink);
+    flex-wrap: wrap;
+  }
+
+  .category-tabs button {
+    background: rgba(255,255,255,0.4);
+    border: none;
+    padding: 12px 28px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Arsenal SC';
+  }
+
+  .category-tabs button:hover {
+    background: rgba(255,255,255,0.7);
+    transform: translateY(-2px);
+  }
+
+  .category-tabs button.active {
+    background: var(--white);
+    box-shadow: 0 4px 15px var(--shadow);
+    font-weight: 600;
+  }
+
+  /* ===== PRODUCT GRID ===== */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+  }
+
+  @media (max-width: 1024px) {
+    .product-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    body{
+      padding-top: 100px;
+    }
+    .product-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;      
+    }
+    .category-tabs {
+      gap: 10px;
+    }
+    .category-tabs button {
+      padding: 10px 20px;
+      font-size: 13px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    body{
+      padding-top: 90px;
+    }
+    .product-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .top-nav {
+      flex-wrap: wrap;
+      gap: 15px;
+      padding: 15px 20px;
+    }
+  }
+
+  /* ===== PRODUCT CARD ===== */
+  .product-card {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px var(--shadow);
+    transition: all 0.3s ease;
+    position: relative;
+    aspect-ratio: 3/4;
+  }
+
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 35px rgba(90, 74, 74, 0.15);
+  }
+
+  .product-card.hidden {
+    display: none;
+  }
+
+  .product-image {
+    width: 100%;
+    height: 75%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .product-info {
+    padding: 15px;
+    position: relative;
+  }
+
+  .product-price {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+  }
+
+  .product-name {
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+
+  .add-to-cart {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: var(--primary-pink);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    font-size: 18px;
+    color: var(--text-dark);
+  }
+
+  .add-to-cart:hover {
+    background: var(--accent-pink);
+    transform: scale(1.1);
+  }
+
+  .add-to-cart.added {
+    background: #4caf50;
+    color: white;
+  }
+
+  /* ===== NOTIFICATION ===== */
+  .notification {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--text-dark);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 14px;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 1000;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  }
+
+  .notification.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    background: var(--secondary-pink);
+    padding: 40px 20px;
+    margin-top: 60px;
+  }
+
+  .footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+
+  .footer-section h3 {
+    font-family: 'Arsenal SC';
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 20px;
+    color: var(--text-dark);
+  }
+
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-links a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover {
+    color: var(--text-dark);
+  }
+
+  .map-placeholder {
+    width: 300px;
+    height: 200px;
+    background: var(--primary-pink);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: var(--text-dark);
+    font-family: 'Arsenal SC';
+  }
+
+  .btn-subscribe {
+    margin-top: 20px;
+    padding: 12px 30px;
+    background: var(--accent-pink);
+    border: none;
+    border-radius: 25px;
+    color: var(--text-dark);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .btn-subscribe:hover {
+    background: var(--text-dark);
+    color: white;
+  }
+
+  /* Decorative elements */
+  .deco-circle {
+    position: fixed;
+    border-radius: 50%;
+    background: var(--primary-pink);
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .deco-1 {
+    width: 300px;
+    height: 300px;
+    top: 10%;
+    left: -100px;
+  }
+
+  .deco-2 {
+    width: 200px;
+    height: 200px;
+    bottom: 20%;
+    right: -50px;
+  }
+
+  .product-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  width: 100%;
+  height: 100%;
+}
+
+  .product-card:hover .product-link {
+    cursor: pointer;
+  }
+
+  .add-to-cart {
+    z-index: 10; /* чтобы кнопка была поверх ссылки */
+  }
+</style>
+</head>
+<body>
+
+  <!-- Decorative circles -->
+  <!-- <div class="deco-circle deco-1"></div>
+  <div class="deco-circle deco-2"></div> -->
+
+  <header class="site-header">
+        <nav class="nav-container">
+          <a href="masters.html" class="nav-link">Наши мастера</a>
+          <a href="main1.html#about" class="nav-link">О нас</a>
+          <a href="#" class="nav-logo">BASALT</a>
+          <a href="shop.html" class="nav-link">Магазин</a>
+          <a href="profil.html" class="nav-link">Корзина</a>
+        </nav>
+      </header>
+
+  <!-- Category Tabs -->
+  <div class="category-tabs">
+    <button class="category-btn active" data-category="all">Все товары</button>
+    <button class="category-btn" data-category="interior">Интерьер</button>
+    <button class="category-btn" data-category="figurines">Фигурки</button>
+    <button class="category-btn" data-category="plates">Тарелки</button>
+    <button class="category-btn" data-category="mugs">Кружки</button>
+  </div>
+
+  <!-- Products Container -->
+  <div class="container">
+    <div class="product-grid" id="productGrid">
+      <!-- Products will be inserted here by JavaScript -->
+    </div>
+  </div>
+
+  <!-- Notification -->
+  <div class="notification" id="notification"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Полезные ссылки</h3>
+        <div class="footer-links">
+          <a href="#">Сертификаты</a>
+          <a href="#">Наши мастера</a>
+          <a href="#">О нас</a>
+          <a href="#">Работы наших посетителей</a>
+          <a href="#">Магазин</a>
+        </div>
+        <button class="btn-subscribe">Записаться</button>
+      </div>
+      <div class="map-placeholder">Карта</div>
+    </div>
+  </footer>
+
+<script>
+  let products = [];
+  let currentCategory = 'all';
+  let currentUser = JSON.parse(localStorage.getItem('user'));
+
+  // Загрузка товаров из БД
+  async function loadProducts() {
+    try {
+      const response = await fetch(`/api/products?category=${currentCategory}`);
+      const data = await response.json();
+      if (data.success) {
+        products = data.products;
+        renderProducts();
+      }
+    } catch (error) {
+      console.error('Ошибка загрузки товаров:', error);
+    }
+  }
+
+  // Рендер товаров
+  function renderProducts() {
+    const grid = document.getElementById('productGrid');
+    grid.innerHTML = '';
+    
+    if (products.length === 0) {
+      grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:40px;">Товары не найдены</p>';
+      return;
+    }
+
+    products.forEach(product => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <a href="tovar.html?id=${product.id}" class="product-link">
+          <button class="add-to-cart" onclick="addToCart(event, ${product.id}, this)">+</button>
+          <img src="${product.image}" alt="${product.name}" class="product-image">
+          <div class="product-info">
+            <div class="product-price">${product.price}₽</div>
+            <div class="product-name">${product.name}</div>
+          </div>
+        </a>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  // Добавление в корзину
+  async function addToCart(event, productId, btn) {
+    event.preventDefault(); 
+    event.stopPropagation(); 
+
+    const product = products.find(p => p.id === productId);
+    
+    // Визуальный отклик
+    btn.classList.add('added');
+    btn.textContent = '✓';
+    
+    const notification = document.getElementById('notification');
+    notification.textContent = `${product.name} добавлен в корзину`;
+    notification.classList.add('show');
+    
+    setTimeout(() => {
+      notification.classList.remove('show');
+      btn.classList.remove('added');
+      btn.textContent = '+';
+    }, 2000);
+
+    // Если пользователь авторизован — сохраняем в БД
+    if (currentUser) {
+      try {
+        await fetch('/api/cart/add', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ 
+            user_id: currentUser.id, 
+            product_id: productId, 
+            quantity: 1 
+          })
+        });
+      } catch (error) {
+        console.error('Ошибка сохранения в корзину:', error);
+      }
+    } else {
+      // Fallback в localStorage
+      let cart = JSON.parse(localStorage.getItem('basaltCart')) || [];
+      const existing = cart.find(i => i.id === productId);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ ...product, quantity: 1 });
+      }
+      localStorage.setItem('basaltCart', JSON.stringify(cart));
+    }
+  }
+
+  // Фильтр по категориям
+  document.querySelectorAll('.category-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      currentCategory = this.dataset.category;
+      
+      const grid = document.getElementById('productGrid');
+      grid.style.opacity = '0';
+      setTimeout(() => {
+        loadProducts();
+        grid.style.opacity = '1';
+      }, 200);
+    });
+  });
+
+  // Инициализация
+  loadProducts();
+</script>
+
+</body>
+</html>

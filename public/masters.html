@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BASALT — Керамическая мастерская</title>
+  <link href="https://fonts.googleapis.com/css2?family=Arsenal+SC:ital,wght@0,400;0,700;1,400;1,700&family=Jura:wght@300..700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arsenal SC';
+      background: #FDEDF0;
+      background-image: url(image/textur.png);
+      background-position: center;
+      background-size: cover;
+      color: #5a3e45;
+      padding-top: 100px;
+    }
+
+    /* ===== ШАПКА ===== */
+    .site-header {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      padding: 0;
+      width: 90%;
+      max-width: 1100px;
+    }
+
+    /* Контейнер меню - капсула */
+    .nav-container {
+      background: rgba(210, 170, 170, 0.55); /* полупрозрачный розовый */
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 20px; /* полностью закруглённые края */
+      padding: 16px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Ссылки меню */
+    .nav-link {
+      color: #fff8f5;
+      text-decoration: none;
+      font-weight: 400;
+      padding: 10px 20px;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      font-family: 'Arsenal SC';
+      font-size: 20px;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+    }
+
+    .nav-link.active {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    /* Логотип BASALT — выделен */
+    .nav-logo {
+      color: #fff;
+      text-decoration: none;
+      font-size: 22px;
+      text-transform: uppercase;
+      padding: 10px 24px;
+      font-family: "Arsenal SC";
+      transition: all 0.3s ease;
+      margin: 0 10px;
+    }
+
+    .nav-logo:hover {
+      opacity: 0.8;
+    }
+
+    /* ===== СЛАЙДЕР ===== */
+    .hero-slider {
+      margin-top: 100px;
+      padding: 40px 60px;
+      position: relative;
+    }
+
+    .slider-container {
+      background: #d8d8d8;
+      border-radius: 20px;
+      height: 400px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slider-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 60px;
+      height: 60px;
+      background: rgba(232, 168, 182, 0.8);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #fff;
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+
+    .slider-arrow:hover {
+      background: rgba(232, 168, 182, 1);
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .slider-arrow.left {
+      left: -30px;
+    }
+
+    .slider-arrow.right {
+      right: -30px;
+    }
+
+    /* ===== СЕКЦИИ ===== */
+    .section {
+      padding: 60px 60px;
+      position: relative;
+    }
+
+    .section-title {
+      font-family: 'Arsenal SC';
+      font-size: 42px;
+      color: #c97b8a;
+      text-align: center;
+      margin-bottom: 40px;
+      letter-spacing: -1px;
+    }
+
+    /* ===== КАРТОЧКИ МАСТЕРОВ ===== */
+    .masters-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .master-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .master-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: all 0.4s ease;
+    }
+
+    /* Оверлей с информацией */
+    .master-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(252, 232, 236, 0.5);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      padding: 30px;
+    }
+
+    .master-card:hover .master-overlay {
+      opacity: 1;
+    }
+
+    .master-card:hover img {
+      filter: blur(4px);
+      transform: scale(1.05);
+    }
+
+    .master-name {
+      font-family: 'Arsenal SC';
+      font-size: 28px;
+      color: #a13c53;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .master-exp {
+      font-size: 16px;
+      color: #914a59;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .master-price {
+      font-size: 15px;
+      color: #a03f52;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* ===== КАРТОЧКИ РАБОТ ===== */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .work-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    .work-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: all 0.4s ease;
+    }
+
+    .work-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(252, 232, 236, 0.5);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      padding: 20px;
+    }
+
+    .work-card:hover .work-overlay {
+      opacity: 1;
+    }
+
+    .work-card:hover img {
+      filter: blur(4px);
+      transform: scale(1.05);
+    }
+
+    .work-author {
+      font-family: 'Arsenal SC';
+      font-size: 22px;
+      color: #5a3e45;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .work-time {
+      font-size: 14px;
+      color: #8b6f75;
+      text-align: center;
+    }
+
+    /* ===== ФУТЕР ===== */
+    .site-footer {
+      background: #f9dde2;
+      position: relative;
+      overflow: hidden;
+      padding: 50px 60px 40px;
+    }
+
+    .site-footer::before {
+      content: '';
+      position: absolute;
+      bottom: -30px;
+      right: 20px;
+      width: 300px;
+      height: 300px;
+      background-repeat: no-repeat;
+      background-size: contain;
+      pointer-events: none;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-links-section {
+      flex: 1;
+      max-width: 500px;
+    }
+
+    .footer-title {
+      font-size: 22px;
+      font-weight: 500;
+      color: #b8909a;
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-links-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 40px;
+      margin-bottom: 30px;
+    }
+
+    .footer-link {
+      color: #c9a0aa;
+      text-decoration: none;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .footer-link:hover {
+      color: #a87882;
+      transform: translateX(3px);
+    }
+
+    .footer-cta-btn {
+      display: inline-block;
+      padding: 12px 32px;
+      background: #e8a8b6;
+      color: #fff;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+    }
+
+    .footer-cta-btn:hover {
+      background: #d992a2;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(217, 146, 162, 0.4);
+    }
+
+    .footer-map {
+      width: 280px;
+      height: 200px;
+      background: #d8d8d8;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #333;
+      font-family: 'Arsenal SC';
+    }
+
+    /* ===== АДАПТИВНОСТЬ ===== */
+    @media (max-width: 1024px) {
+      .masters-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .works-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      body{
+      padding-top: 80px;
+      }
+      .nav-container {
+        padding: 12px 15px;
+        gap: 4px;
+      }
+      .nav-link, .nav-cart {
+        font-size: 14px;
+        padding: 8px 12px;
+      }
+      .nav-logo {
+        font-size: 18px;
+      }
+      .section {
+        padding: 40px 25px;
+      }
+      .section-title {
+        font-size: 32px;
+      }
+      .masters-grid {
+        grid-template-columns: 1fr;
+      }
+      .works-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-content {
+        flex-direction: column;
+      }
+      .footer-map {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ШАПКА -->
+  <header class="site-header">
+        <nav class="nav-container">
+          <a href="masters.html" class="nav-link">Наши мастера</a>
+          <a href="main.html#about" class="nav-link">О нас</a>
+          <a href="#" class="nav-logo">BASALT</a>
+          <a href="shop.html" class="nav-link">Магазин</a>
+          <a href="profil.html" class="nav-link">Корзина</a>
+        </nav>
+      </header>
+
+  <!-- СЛАЙДЕР -->
+  <!-- <section class="hero-slider">
+    <div class="slider-container">
+      <button class="slider-arrow left">←</button>
+      
+      <button class="slider-arrow right">→</button>
+    </div>
+  </section> -->
+
+  <!-- МАСТЕРА -->
+  <section class="section" id="masters">
+    <h2 class="section-title">Наши мастера</h2>
+    <div class="masters-grid">
+      
+      <div class="master-card">
+        <img src="image/masters/vasya.svg" alt="Мастер">
+        <div class="master-overlay">
+          <div class="master-name">Василий Михайлович</div>
+          <div class="master-exp">Стаж: 3 года</div>
+          <div class="master-price">От 1500₽/час</div>
+        </div>
+      </div>
+
+      <div class="master-card">
+        <img src="image/masters/serega.svg" alt="Мастер">
+        <div class="master-overlay">
+          <div class="master-name">Сергей Волков</div>
+          <div class="master-exp">Стаж: 5 лет</div>
+          <div class="master-price">От 2200₽/час</div>
+        </div>
+      </div>
+
+      <div class="master-card">
+        <img src="image/masters/misha.svg" alt="Мастер">
+        <div class="master-overlay">
+          <div class="master-name">Миша Соколов</div>
+          <div class="master-exp">Стаж: 2 года</div>
+          <div class="master-price">От 1000₽/час</div>
+        </div>
+      </div>
+
+      <div class="master-card">
+        <img src="image/masters/karina.svg" alt="Мастер">
+        <div class="master-overlay">
+          <div class="master-name">Карина Петрова</div>
+          <div class="master-exp">Стаж: 6 лет</div>
+          <div class="master-price">От 2300₽/час</div>
+        </div>
+      </div>
+
+      <div class="master-card">
+        <img src="image/masters/nastix.svg" alt="Мастер">
+        <div class="master-overlay">
+          <div class="master-name">Анастасия Ивлеева</div>
+          <div class="master-exp">Стаж: 15 лет</div>
+          <div class="master-price">От 3300₽/час</div>
+        </div>
+      </div>
+
+      <div class="master-card">
+        <img src="image/masters/iren.svg" alt="Мастер">
+        <div class="master-overlay">
+          <div class="master-name">Ирен Новикова</div>
+          <div class="master-exp">Стаж: 9 лет</div>
+          <div class="master-price">От 2300₽/час</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- РАБОТЫ МАСТЕРОВ -->
+  <section class="section">
+    <h2 class="section-title">Работы наших мастеров</h2>
+    <div class="works-grid">
+      
+      <div class="work-card">
+        <img src="image/masters/podstavka-kitty1.svg" alt="Работа">
+        <div class="work-overlay">
+          <div class="work-author">Анна М.</div>
+          <div class="work-time">Время создания: 3 часа</div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <img src="image/masters/tarelka-koi-cvetok2.svg" alt="Работа">
+        <div class="work-overlay">
+          <div class="work-author">Дмитрий В.</div>
+          <div class="work-time">Время создания: 5 часов</div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <img src="image/masters/more3.svg" alt="Работа">
+        <div class="work-overlay">
+          <div class="work-author">Елена С.</div>
+          <div class="work-time">Время создания: 2 часа</div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <img src="image/masters/crocodile4.svg" alt="Работа">
+        <div class="work-overlay">
+          <div class="work-author">Мария П.</div>
+          <div class="work-time">Время создания: 4 часа</div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <img src="image/masters/tarelka-koi5.svg" alt="Работа">
+        <div class="work-overlay">
+          <div class="work-author">Алексей И.</div>
+          <div class="work-time">Время создания: 6 часов</div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <img src="image/masters/grib-statuetka6.svg" alt="Работа">
+        <div class="work-overlay">
+          <div class="work-author">Ольга Н.</div>
+          <div class="work-time">Время создания: 3 часа</div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <img src="image/masters/kotiki-krushki7.svg" alt="Работа">
+        <div class="work-overlay">
+          <div class="work-author">Анна М.</div>
+          <div class="work-time">Время создания: 4 часа</div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <img src="image/masters/fox-tarelka8.svg" alt="Работа">
+        <div class="work-overlay">
+          <div class="work-author">Дмитрий В.</div>
+          <div class="work-time">Время создания: 2 часа</div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <img src="image/masters/sunny9.svg" alt="Работа">
+        <div class="work-overlay">
+          <div class="work-author">Дмитрий В.</div>
+          <div class="work-time">Время создания: 5 часов</div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <img src="image/masters/dino-gorsh10.svg" alt="Работа">
+        <div class="work-overlay">
+          <div class="work-author">Дмитрий В.</div>
+          <div class="work-time">Время создания: 5 часов</div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <img src="image/masters/dragon-dim11.svg" alt="Работа">
+        <div class="work-overlay">
+          <div class="work-author">Дмитрий В.</div>
+          <div class="work-time">Время создания: 5 часов</div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <img src="image/masters/drsgon-w12.svg" alt="Работа">
+        <div class="work-overlay">
+          <div class="work-author">Дмитрий В.</div>
+          <div class="work-time">Время создания: 5 часов</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- РАБОТЫ ПОСЕТИТЕЛЕЙ -->
+  <section class="section">
+    <h2 class="section-title">Работы наших посетителей</h2>
+    <div class="works-grid">
+      
+      <div class="work-card">
+        <img src="image/masters/totoro1.svg" alt="Работа посетителя">
+        <div class="work-overlay">
+          <div class="work-author">Иван К.</div>
+          <div class="work-time">Время создания: 2 часа</div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <img src="image/masters/svet-star2.svg" alt="Работа посетителя">
+        <div class="work-overlay">
+          <div class="work-author">Светлана Р.</div>
+          <div class="work-time">Время создания: 3 часа</div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <img src="image/masters/mug3.svg" alt="Работа посетителя">
+        <div class="work-overlay">
+          <div class="work-author">Михаил Л.</div>
+          <div class="work-time">Время создания: 2.5 часа</div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <img src="image/masters/koti4.svg" alt="Работа посетителя">
+        <div class="work-overlay">
+          <div class="work-author">Анастасия Д.</div>
+          <div class="work-time">Время создания: 4 часа</div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <img src="image/masters/svet-bro5.svg" alt="Работа посетителя">
+        <div class="work-overlay">
+          <div class="work-author">Павел С.</div>
+          <div class="work-time">Время создания: 2 часа</div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <img src="image/masters/kitty6.svg" alt="Работа посетителя">
+        <div class="work-overlay">
+          <div class="work-author">Екатерина В.</div>
+          <div class="work-time">Время создания: 3.5 часа</div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <img src="image/masters/worm7.svg" alt="Работа посетителя">
+        <div class="work-overlay">
+          <div class="work-author">Николай Т.</div>
+          <div class="work-time">Время создания: 2 часа</div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <img src="image/masters/kit8.svg" alt="Работа посетителя">
+        <div class="work-overlay">
+          <div class="work-author">Виктория М.</div>
+          <div class="work-time">Время создания: 3 часа</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ФУТЕР -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-links-section">
+        <h3 class="footer-title">Полезные ссылки</h3>
+        <div class="footer-links-grid">
+          <a href="#certificates" class="footer-link">Сертификаты</a>
+          <a href="#masters" class="footer-link">Наши мастера</a>
+          <a href="#about" class="footer-link">О нас</a>
+          <a href="#works" class="footer-link">Работы наших посетителей</a>
+          <a href="#shop" class="footer-link">Магазин</a>
+        </div>
+        <a href="#booking" class="footer-cta-btn">Записаться</a>
+      </div>
+      <div class="footer-map">
+        <div style="position:relative;overflow:hidden;">
+          <a href="https://yandex.ru/maps/org/kolledzh_ekonomiki_i_informatiki/1114444152/?utm_medium=mapframe&utm_source=maps" style="color:#eee;font-size:12px;position:absolute;top:0px;">Колледж экономики и информатики</a>
+          <a href="https://yandex.ru/maps/48/orenburg/category/college/184106236/?utm_medium=mapframe&utm_source=maps" style="color:#eee;font-size:12px;position:absolute;top:14px;">Колледж в Оренбурге</a>
+          <iframe src="https://yandex.ru/map-widget/v1/?ll=55.124823%2C51.764937&mode=search&oid=1114444152&ol=biz&z=18.79" width="900" height="250" frameborder="3/4" allowfullscreen="true" style="position:relative;"></iframe>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Плавная прокрутка для якорных ссылок
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BASALT — Профиль</title>
+    <link href="https://fonts.googleapis.com/css2?family=Arsenal+SC:ital,wght@0,400;0,700;1,400;1,700&family=Jura:wght@300..700&display=swap" rel="stylesheet">    
+    
+    <style>
+        :root {
+            --bg-main: #fef6f7;
+            --nav-bg: #f7d5d8;
+            --card-bg: #f8dde1;
+            --card-bg-darker: #f5d0d5;
+            --btn-bg: #e8a8b4;
+            --btn-hover: #d496a4;
+            --btn-active: #c48694;
+            --text-title: #c47e8a;
+            --text-title-light: #d4a0aa;
+            --text-dark: #8b5e6b;
+            --text-light: #b89a9a;
+            --text-white: #fff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.05);
+            --shadow-hover: 0 15px 40px rgba(0,0,0,0.08);
+        }
+
+        .content{
+          background-image: url(image/textur.png);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arsenal SC';
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+    /* ================= NAV ================= */
+    /* ================= NAV ================= */
+        .site-header {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      padding: 0;
+      width: 90%;
+      max-width: 1100px;
+    }
+
+    /* Контейнер меню - капсула */
+    .nav-container {
+      background: rgba(210, 170, 170, 0.55); /* полупрозрачный розовый */
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 20px; /* полностью закруглённые края */
+      padding: 16px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Ссылки меню */
+    .nav-link {
+      color: #fff8f5;
+      text-decoration: none;
+      font-weight: 400;
+      padding: 10px 20px;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      font-family: 'Arsenal SC';
+      font-size: 20px;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+    }
+
+    .nav-link.active {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    /* Логотип BASALT — выделен */
+    .nav-logo {
+      color: #fff;
+      text-decoration: none;
+      font-size: 22px;
+      text-transform: uppercase;
+      padding: 10px 24px;
+      font-family: 'Arsenal SC';
+      transition: all 0.3s ease;
+      margin: 0 10px;
+    }
+
+    .nav-logo:hover {
+      opacity: 0.8;
+    }
+        /* ================= PROFILE LAYOUT ================= */
+        .profile-container {
+            
+            position: relative;
+            z-index: 5;
+            padding: 50px 40px 80px;
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 30px;
+            min-height: calc(100vh - 130px);
+        }
+
+        /* ================= LEFT PANEL ================= */
+        .profile-left {margin-top: 10vh;
+            background: var(--card-bg);
+            border-radius: 30px;
+            padding: 35px 30px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        .profile-header {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(196, 126, 138, 0.2);
+        }
+
+        .login-field, .phone-field {
+            margin-bottom: 8px;
+        }
+
+        .field-label {
+            font-family: 'Arsenal SC';
+            font-size: 1rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .editable-text {
+            font-family: 'Arsenal SC';
+            font-size: 2rem;
+            color: var(--text-title);
+            font-weight: 600;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 40px;
+        }
+
+        .editable-text .text-value {
+            flex: 1;
+            line-height: 1.2;
+            word-break: break-word;
+        }
+
+        .edit-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: none;
+            background: transparent;
+            color: var(--text-light);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            flex-shrink: 0;
+            font-size: 1rem;
+        }
+
+        .edit-icon:hover {
+            background: var(--btn-bg);
+            color: #fff;
+            transform: scale(1.1);
+        }
+
+        .edit-input {
+            width: 100%;
+            padding: 8px 12px;
+            border-radius: 12px;
+            border: 2px solid var(--btn-bg);
+            background: #fff;
+            font-family: 'Arsenal SC';
+            font-size: 1.5rem;
+            color: var(--text-title);
+            outline: none;
+        }
+
+        .edit-input:focus {
+            border-color: var(--btn-hover);
+        }
+
+        .phone-value {
+            font-family: 'Arsenal SC';
+            font-size: 1.5rem;
+            color: var(--text-title-light);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        /* ================= MENU BUTTONS ================= */
+        .profile-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .menu-btn {
+            width: 100%;
+            padding: 16px 24px;
+            border-radius: 50px;
+            border: none;
+            background: var(--btn-bg);
+            color: #fff;
+            font-family: 'Arsenal SC';
+            font-size: 1.15rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            text-align: center;
+            display: block;
+        }
+
+        .menu-btn:hover {
+            background: var(--btn-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(200, 130, 150, 0.3);
+        }
+
+        .menu-btn:active {
+            transform: translateY(0);
+        }
+
+        /* ================= RIGHT PANEL ================= */
+        .profile-right {margin-top: 10vh;
+            background: var(--card-bg);
+            border-radius: 30px;
+            padding: 60px 50px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 500px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .works-placeholder {
+            font-family: 'Arsenal SC';
+            font-size: 2rem;
+            color: var(--text-title);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .btn-signup,
+        .btn-logout {
+            padding: 18px 50px;
+            border-radius: 50px;
+            border: none;
+            background: var(--btn-bg);
+            color: #fff;
+            font-family: 'Arsenal SC';
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(200, 130, 150, 0.3);
+        }
+
+        .btn-signup:hover,
+        .btn-logout:hover {
+            background: var(--btn-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(200, 130, 150, 0.4);
+        }
+
+        .btn-signup:active,
+        .btn-logout:active {
+            transform: translateY(0);
+        }
+
+        /* Список работ (когда они есть) */
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            width: 100%;
+            margin-top: 30px;
+        }
+
+        .work-card {
+            background: var(--card-bg-darker);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .work-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .work-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .work-card-info {
+            padding: 12px 16px;
+        }
+
+        .work-card-title {
+            font-family: 'Arsenal SC';
+            font-size: 1.1rem;
+            color: var(--text-title);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .work-card-date {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        /* ================= NOTIFICATION ================= */
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--text-dark);
+            color: #fff;
+            padding: 16px 28px;
+            border-radius: 50px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .notification.success {
+            background: #6b8e6b;
+        }
+
+        .notification.error {
+            background: #c0392b;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 900px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+                padding: 30px 20px 50px;
+            }
+
+            .profile-right {
+                min-height: 350px;
+                padding: 40px 30px;
+            }
+
+            .works-placeholder {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-wrapper { padding: 15px 10px 0; }
+            nav { 
+                padding: 12px 20px; 
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            nav a { font-size: 0.9rem; }
+            .brand { order: -1; width: 100%; text-align: center; margin-bottom: 4px; }
+            
+            .profile-left { padding: 25px 20px; }
+            .editable-text { font-size: 1.6rem; }
+            .phone-value { font-size: 1.2rem; }
+            .menu-btn { font-size: 1rem; padding: 14px 20px; }
+            
+            .profile-right { padding: 30px 20px; }
+            .works-placeholder { font-size: 1.2rem; letter-spacing: 1px; }
+            .btn-signup, .btn-logout { font-size: 1.1rem; padding: 14px 30px; }
+        }
+    </style>
+</head>
+<body>
+
+   <!-- Навигация -->
+   <div class="content">
+    <header class="site-header">
+        <nav class="nav-container">
+          <a href="masters.html" class="nav-link">Наши мастера</a>
+          <a href="main1.html#about" class="nav-link">О нас</a>
+          <a href="#" class="nav-logo">BASALT</a>
+          <a href="shop.html" class="nav-link">Магазин</a>
+          <a href="profil.html" class="nav-link">Корзина</a>
+        </nav>
+      </header>
+
+    <!-- Профиль -->
+    <div class="profile-container">
+        <!-- Левая панель: данные пользователя -->
+        <aside class="profile-left">
+            <div class="profile-header">
+                <div class="login-field">
+                    <div class="editable-text" id="loginDisplay">
+                        <span class="text-value" id="loginValue">Логин</span>
+                        <button class="edit-icon" onclick="toggleEdit('login')" title="Изменить логин">✎</button>
+                    </div>
+                    <input type="text" class="edit-input" id="loginInput" style="display: none;" maxlength="30">
+                </div>
+                
+                <div class="phone-field">
+                    <span class="phone-value" id="phoneDisplay">8 800 555 3535</span>
+                </div>
+            </div>
+
+            <nav class="profile-menu">
+                <a href="basket.html" class="menu-btn">Корзина</a>
+                <a href="#" class="menu-btn">Способы оплаты</a>
+                <a href="main.html" class="menu-btn">Сертификаты</a>             
+                <button class="btn-logout" onclick="logout()">Выйти</button>
+            </nav>
+        </aside>
+
+        <!-- Правая панель: работы пользователя -->
+        <main class="profile-right">
+            <div id="worksContent">
+                <div class="works-placeholder">Здесь будут ваши работы</div>
+                <button class="btn-signup" onclick="openBooking()">Записаться</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Уведомление -->
+    <div id="notification" class="notification"></div>
+   </div>
+    <script>
+        // ================= ЗАГРУЗКА ДАННЫХ ПОЛЬЗОВАТЕЛЯ =================
+        // Данные берутся из localStorage, куда они сохранились при регистрации
+        
+        function loadUserData() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            
+            if (!user) {
+                // Если пользователь не авторизован — показываем демо-данные
+                showNotification('Вы не авторизованы. Войдите в аккаунт.', 'error');
+                return;
+            }
+            
+            // Устанавливаем логин (имя пользователя из регистрации)
+            const loginValue = document.getElementById('loginValue');
+            loginValue.textContent = user.username || 'Логин';
+            
+            // Форматируем и устанавливаем телефон
+            const phoneDisplay = document.getElementById('phoneDisplay');
+            const phone = user.phone || '';
+            
+            if (phone) {
+                // Формат: 8 800 555 3535
+                const digits = phone.replace(/\D/g, '');
+                let formatted;
+                if (digits.startsWith('7') || digits.startsWith('8')) {
+                    const body = digits.substring(1);
+                    formatted = '8';
+                    if (body.length > 0) formatted += ' ' + body.substring(0, 3);
+                    if (body.length > 3) formatted += ' ' + body.substring(3, 6);
+                    if (body.length > 6) formatted += ' ' + body.substring(6, 8);
+                    if (body.length > 8) formatted += ' ' + body.substring(8, 10);
+                } else {
+                    formatted = phone;
+                }
+                phoneDisplay.textContent = formatted;
+            }
+            
+            // Сохраняем исходные значения для отмены редактирования
+            document.getElementById('loginValue').dataset.original = user.username || '';
+            document.getElementById('phoneDisplay').dataset.original = phone;
+        }
+
+        // ================= РЕДАКТИРОВАНИЕ ПОЛЕЙ =================
+        let editingField = null;
+
+        function toggleEdit(field) {
+            if (editingField === field) {
+                // Сохраняем изменения
+                saveEdit(field);
+            } else {
+                // Отменяем предыдущее редактирование, если есть
+                if (editingField) {
+                    cancelEdit(editingField);
+                }
+                
+                if (field === 'login') {
+                    const display = document.getElementById('loginDisplay');
+                    const input = document.getElementById('loginInput');
+                    const valueEl = document.getElementById('loginValue');
+                    
+                    input.value = valueEl.textContent;
+                    display.style.display = 'none';
+                    input.style.display = 'block';
+                    input.focus();
+                    
+                    editingField = 'login';
+                    
+                    // Enter для сохранения, Escape для отмены
+                    input.onkeydown = (e) => {
+                        if (e.key === 'Enter') saveEdit('login');
+                        if (e.key === 'Escape') cancelEdit('login');
+                    };
+                }
+            }
+        }
+
+        // Выход из аккаунта
+
+        function saveEdit(field) {
+            if (field === 'login') {
+                const input = document.getElementById('loginInput');
+                const newValue = input.value.trim();
+                
+                if (newValue.length < 3) {
+                    showNotification('Логин должен быть не короче 3 символов', 'error');
+                    input.focus();
+                    return;
+                }
+                
+                const display = document.getElementById('loginDisplay');
+                const valueEl = document.getElementById('loginValue');
+                
+                valueEl.textContent = newValue;
+                display.style.display = 'flex';
+                input.style.display = 'none';
+                
+                // Сохраняем в localStorage и обновляем объект user
+                const user = JSON.parse(localStorage.getItem('user'));
+                if (user) {
+                    user.username = newValue;
+                    localStorage.setItem('user', JSON.stringify(user));
+                }
+                
+                showNotification('Логин успешно изменён', 'success');
+                editingField = null;
+            }
+        }
+
+        function cancelEdit(field) {
+            if (field === 'login') {
+                const display = document.getElementById('loginDisplay');
+                const input = document.getElementById('loginInput');
+                
+                display.style.display = 'flex';
+                input.style.display = 'none';
+                editingField = null;
+            }
+        }
+
+        function logout() {
+            // Подтверждение выхода
+            if (confirm('Вы действительно хотите выйти из аккаунта?')) {
+                // Очищаем данные пользователя
+                localStorage.removeItem('user');
+                
+                showNotification('Вы успешно вышли из аккаунта', 'success');
+                
+                // Перенаправляем на главную страницу через 1 секунду
+                setTimeout(() => {
+                    window.location.href = 'main.html';
+                }, 1000);
+            }
+        }
+
+        // ================= ЗАПИСЬ НА МАСТЕР-КЛАСС =================
+        function openBooking() {
+            // Проверяем авторизацию
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (!user) {
+                showNotification('Пожалуйста, войдите в систему', 'error');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1500);
+                return;
+            }
+            
+            showNotification('Переход к форме записи...', 'success');
+            setTimeout(() => {
+                window.location.href = 'main.html#book';
+            }, 1000);
+        }
+
+        // ================= ЗАГРУЗКА РАБОТ ПОЛЬЗОВАТЕЛЯ =================
+        function loadUserWorks() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (!user) return;
+            
+            // В реальном проекте работы загружаются с сервера:
+            // fetch(`/api/works/${user.id}`)
+            
+            // Демо: показываем заглушку, пока работ нет
+            const works = JSON.parse(localStorage.getItem(`works_${user.id}`)) || [];
+            
+            if (works.length === 0) {
+                // Оставляем текущий контент (заглушку)
+                return;
+            }
+            
+            // Если работы есть — отображаем их
+            const worksContent = document.getElementById('worksContent');
+            const grid = document.createElement('div');
+            grid.className = 'works-grid';
+            
+            works.forEach(work => {
+                const card = document.createElement('div');
+                card.className = 'work-card';
+                card.innerHTML = `
+                    <img src="${work.image}" alt="${work.title}">
+                    <div class="work-card-info">
+                        <div class="work-card-title">${work.title}</div>
+                        <div class="work-card-date">${work.date}</div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            
+            worksContent.innerHTML = '';
+            worksContent.appendChild(grid);
+        }
+
+        // ================= УВЕДОМЛЕНИЯ =================
+        function showNotification(message, type = '') {
+            const notif = document.getElementById('notification');
+            notif.textContent = message;
+            notif.className = 'notification show ' + type;
+            
+            setTimeout(() => {
+                notif.classList.remove('show');
+            }, 3000);
+        }
+
+        // ================= КЛИК ВНЕ ПОЛЯ РЕДАКТИРОВАНИЯ =================
+        document.addEventListener('click', function(e) {
+            if (editingField && !e.target.closest('.login-field') && !e.target.closest('.phone-field')) {
+                cancelEdit(editingField);
+            }
+        });
+
+        // ================= ИНИЦИАЛИЗАЦИЯ =================
+        document.addEventListener('DOMContentLoaded', () => {
+            loadUserData();
+            loadUserWorks();
+        });
+    </script>
+</body>
+</html>
