@@ -28,7 +28,7 @@ function initializeDatabase() {
             phone TEXT UNIQUE NOT NULL,
             username TEXT DEFAULT '',
             password TEXT NOT NULL,
-            balance REAL DEFAULT 1000.00,
+            
             created_at DATETIME DEFAULT CURRENT_TIMESTAMP
         )`, (err) => {
             if (err) console.error('Ошибка users:', err.message);
@@ -217,7 +217,7 @@ app.post('/api/register', async (req, res) => {
         const hashedPassword = await bcrypt.hash(password, 10);
         const cleanPhone = phone.replace(/\D/g, '');
         
-        db.run('INSERT INTO users (phone, username, password, balance) VALUES (?, ?, ?, 1000)', 
+        db.run('INSERT INTO users (phone, username, password) VALUES (?, ?, ?)', 
             [cleanPhone, username || '', hashedPassword], function(err) {
                 if (err) {
                     if (err.message.includes('UNIQUE')) {
@@ -249,8 +249,7 @@ app.post('/api/login', async (req, res) => {
             user: { 
                 id: user.id, 
                 phone: user.phone, 
-                username: user.username,
-                balance: user.balance 
+                username: user.username
             }
         });
     });

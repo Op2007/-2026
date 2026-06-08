@@ -982,10 +982,7 @@ const successMessage = document.getElementById('successMessage');
 if (bookingForm) {
   bookingForm.addEventListener('submit', function(e) {
     e.preventDefault();
-    
-    // Здесь можно добавить отправку на сервер
-    // fetch('/api/book', { method: 'POST', body: new FormData(this) })
-    
+        
     // Показываем сообщение об успехе
     bookingForm.style.display = 'none';
     successMessage.style.display = 'block';
