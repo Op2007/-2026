@@ -366,16 +366,20 @@
     }
 
     .footer-map {
-      width: 280px;
-      height: 200px;
-      background: #d8d8d8;
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      color: #333;
-      font-family: 'Arsenal SC';
+      width: 100%;
+      max-width: 400px;
+      min-height: 300px;
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .footer-map iframe {
+      width: 100%;
+      height: 300px;
+      border: none;
+      display: block;
     }
 
     /* ===== АДАПТИВНОСТЬ ===== */
@@ -419,7 +423,12 @@
         flex-direction: column;
       }
       .footer-map {
-        width: 100%;
+        max-width: 100%;
+        min-height: 250px;
+      }
+      
+      .footer-map iframe {
+        height: 250px;
       }
     }
   </style>
@@ -509,7 +518,7 @@
   </section>
 
   <!-- РАБОТЫ МАСТЕРОВ -->
-  <section class="section">
+  <section class="section" id="works-masters">
     <h2 class="section-title">Работы наших мастеров</h2>
     <div class="works-grid">
       
@@ -613,7 +622,7 @@
   </section>
 
   <!-- РАБОТЫ ПОСЕТИТЕЛЕЙ -->
-  <section class="section">
+  <section class="section" id="works-guest">
     <h2 class="section-title">Работы наших посетителей</h2>
     <div class="works-grid">
       
@@ -690,22 +699,51 @@
       <div class="footer-links-section">
         <h3 class="footer-title">Полезные ссылки</h3>
         <div class="footer-links-grid">
-          <a href="#certificates" class="footer-link">Сертификаты</a>
-          <a href="#masters" class="footer-link">Наши мастера</a>
-          <a href="#about" class="footer-link">О нас</a>
-          <a href="#works" class="footer-link">Работы наших посетителей</a>
-          <a href="#shop" class="footer-link">Магазин</a>
+          <a href="main.html#certificates" class="footer-link">Сертификаты</a>
+          <a href="masters.html#masters" class="footer-link">Наши мастера</a>
+          <a href="main.html#about" class="footer-link">О нас</a>
+          <a href="masters.html#works-guest" class="footer-link">Работы наших посетителей</a>
+          <a href="shop.html" class="footer-link">Магазин</a>
         </div>
-        <a href="#booking" class="footer-cta-btn">Записаться</a>
+        <a href="main.html#about" class="footer-cta-btn">Записаться</a>
       </div>
       <div class="footer-map">
-        <div style="position:relative;overflow:hidden;">
-          <a href="https://yandex.ru/maps/org/kolledzh_ekonomiki_i_informatiki/1114444152/?utm_medium=mapframe&utm_source=maps" style="color:#eee;font-size:12px;position:absolute;top:0px;">Колледж экономики и информатики</a>
-          <a href="https://yandex.ru/maps/48/orenburg/category/college/184106236/?utm_medium=mapframe&utm_source=maps" style="color:#eee;font-size:12px;position:absolute;top:14px;">Колледж в Оренбурге</a>
-          <iframe src="https://yandex.ru/map-widget/v1/?ll=55.124823%2C51.764937&mode=search&oid=1114444152&ol=biz&z=18.79" width="900" height="250" frameborder="3/4" allowfullscreen="true" style="position:relative;"></iframe>
-        </div>
-      </div>
+  <iframe 
+    src="https://yandex.ru/map-widget/v1/?ll=55.124823%2C51.764937&mode=search&oid=1114444152&ol=biz&z=18.79" 
+    allowfullscreen="true"
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>
     </div>
+
+    .footer-map {
+      width: 100%;
+      max-width: 400px;
+      min-height: 300px;
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .footer-map iframe {
+      width: 100%;
+      height: 300px;
+      border: none;
+      display: block;
+    }
+
+    med
+
+    .footer-map {
+        max-width: 100%;
+        min-height: 250px;
+      }
+      
+      .footer-map iframe {
+        height: 250px;
+      }
   </footer>
 
   <script>

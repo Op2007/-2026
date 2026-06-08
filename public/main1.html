@@ -273,29 +273,104 @@
         }
 
         /* ================= FOOTER ================= */
-        footer {
-            background: rgba(248, 233, 235, 0.5);
-            padding: 4rem 2rem 3rem;
-            position: relative;
-        }
+        
+.site-footer {
+      background: #f9dde2;
+      position: relative;
+      overflow: hidden;
+      padding: 50px 60px 40px;
+    }
 
-        .footer-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1.5fr 1fr;
-            gap: 4rem;
-            align-items: start;
-        }
+    .site-footer::before {
+      content: '';
+      position: absolute;
+      bottom: -30px;
+      right: 20px;
+      width: 300px;
+      height: 300px;
+      background-repeat: no-repeat;
+      background-size: contain;
+      pointer-events: none;
+    }
 
-        .footer-links h4 {
-            font-size: 1.6rem;
-            color: var(--text-light);
-            margin-bottom: 1.5rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
 
+    .footer-links-section {
+      flex: 1;
+      max-width: 500px;
+    }
+
+    .footer-title {
+      font-size: 22px;
+      font-weight: 500;
+      color: #b8909a;
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-links-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 40px;
+      margin-bottom: 30px;
+    }
+
+    .footer-link {
+      color: #c9a0aa;
+      text-decoration: none;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .footer-link:hover {
+      color: #a87882;
+      transform: translateX(3px);
+    }
+
+    .footer-cta-btn {
+      display: inline-block;
+      padding: 12px 32px;
+      background: #e8a8b6;
+      color: #fff;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+    }
+
+    .footer-cta-btn:hover {
+      background: #d992a2;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(217, 146, 162, 0.4);
+    }
+
+    .footer-map {
+      width: 100%;
+      max-width: 400px;
+      min-height: 300px;
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .footer-map iframe {
+      width: 100%;
+      height: 300px;
+      border: none;
+      display: block;
+    }
         .links-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -352,8 +427,9 @@
             .cert-grid { flex-direction: column; align-items: center; }
             .cert-card { width: 100%; max-width: 320px; }
             
-            .footer-container { grid-template-columns: 1fr; text-align: center; gap: 2rem; }
-            .links-grid { justify-items: center; }
+            .footer-content {flex-direction: column;}
+            .footer-map { max-width: 100%; min-height: 250px; }
+            .footer-map iframe { height: 250px; }
         }
     </style>
 </head>
@@ -537,8 +613,6 @@
         <p>Мы свяжемся с вами в ближайшее время</p>
       </div>
     </div>
-
-
   </div>
 
   <!-- ДИСК С 4 КНОПКАМИ -->
@@ -572,24 +646,43 @@
         </section>
     </main>
 
-    <footer>
-        <div class="footer-container">
-            <div class="footer-links">
-                <h4>Полезные ссылки</h4>
-                <div class="links-grid">
-                    <a href="#">Сертификаты</a>
-                    <a href="#">Наши мастера</a>
-                    <a href="#">О нас</a>
-                    <a href="#">Работы наших посетителей</a>
-                    <a href="#">Магазин</a>
-                </div>
-                <button class="btn btn-signup">Записаться</button>
-            </div>
-            <div class="map-placeholder">
-                Карта
-            </div>
+    <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-links-section">
+        <h3 class="footer-title">Полезные ссылки</h3>
+        <div class="footer-links-grid">
+          <a href="main.html#certificates" class="footer-link">Сертификаты</a>
+          <a href="masters.html#masters" class="footer-link">Наши мастера</a>
+          <a href="main.html#about" class="footer-link">О нас</a>
+          <a href="masters.html#works-guest" class="footer-link">Работы наших посетителей</a>
+          <a href="shop.html" class="footer-link">Магазин</a>
         </div>
-    </footer>
+        <a href="main.html#about" class="footer-cta-btn">Записаться</a>
+      </div>
+      <div class="footer-map">
+  <iframe 
+    src="https://yandex.ru/map-widget/v1/?ll=55.124823%2C51.764937&mode=search&oid=1114444152&ol=biz&z=18.79" 
+    allowfullscreen="true"
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>
+    </div>
+  </footer>
+
+  <script>
+    // Плавная прокрутка для якорных ссылок
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
 </div>
 <style>
     /* Основная секция */
